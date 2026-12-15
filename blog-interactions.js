@@ -141,8 +141,8 @@
         section.innerHTML = [
             "<div class=\"community-toolbar\">",
             "  <div>",
-            "    <h3>Comentarios do artigo</h3>",
-            "    <p class=\"community-meta\">Curta com coracao e acompanhe a conversa deste conteudo.</p>",
+            "    <h3>Comentários do artigo</h3>",
+            "    <p class=\"community-meta\">Curta com o coração e acompanhe a conversa deste conteúdo.</p>",
             "  </div>",
             "  <div class=\"community-stats\">",
             "    <button class=\"community-pill\" type=\"button\" id=\"communityLikeButton\">",
@@ -152,23 +152,23 @@
             "    </button>",
             "    <div class=\"community-pill\" aria-live=\"polite\">",
             "      <span aria-hidden=\"true\">💬</span>",
-            "      <span>Comentarios</span>",
+            "      <span>Comentários</span>",
             "      <span id=\"communityCommentCount\">0</span>",
             "    </div>",
             "  </div>",
             "</div>",
             "<div id=\"communityError\" class=\"comment-error\" hidden></div>",
             "<div id=\"communityAuthBox\"></div>",
-            "<div class=\"community-note\">Voce pode remover seus proprios comentarios. A conta moderadora tambem pode apagar mensagens ofensivas.</div>",
+            "<div class=\"community-note\">Você pode remover seus próprios comentários. A conta moderadora também pode apagar mensagens ofensivas.</div>",
             "<form class=\"comment-form\" id=\"commentForm\">",
-            "  <textarea id=\"commentText\" maxlength=\"800\" placeholder=\"Escreva seu comentario sobre este artigo...\"></textarea>",
+            "  <textarea id=\"commentText\" maxlength=\"800\" placeholder=\"Escreva seu comentário sobre este artigo...\"></textarea>",
             "  <div class=\"comment-form-footer\">",
-            "    <small id=\"commentHelper\">Entre com Google para comentar.</small>",
-            "    <button type=\"submit\" id=\"commentSubmitButton\">Publicar comentario</button>",
+            "    <small id=\"commentHelper\">Entre com o Google para comentar.</small>",
+            "    <button type=\"submit\" id=\"commentSubmitButton\">Publicar comentário</button>",
             "  </div>",
             "</form>",
             "<div class=\"comments-list\" id=\"commentsList\">",
-            "  <div class=\"comment-empty\">Carregando comentarios...</div>",
+            "  <div class=\"comment-empty\">Carregando comentários...</div>",
             "</div>"
         ].join("");
 
@@ -218,7 +218,7 @@
 
             ui.commentText.disabled = true;
             ui.commentSubmitButton.disabled = true;
-            ui.commentHelper.textContent = "Entre com Google para comentar.";
+            ui.commentHelper.textContent = "Entre com o Google para comentar.";
             ui.likeButton.disabled = false;
             return;
         }
@@ -243,8 +243,8 @@
         ui.commentText.disabled = false;
         ui.commentSubmitButton.disabled = false;
         ui.commentHelper.textContent = isModerator(currentUser)
-            ? "Voce esta em modo moderador e pode remover comentarios."
-            : "Seu comentario sera publicado neste artigo.";
+            ? "Você está em modo moderador e pode remover comentários."
+            : "Seu comentário será publicado neste artigo.";
         ui.likeButton.disabled = false;
     }
 
@@ -312,7 +312,7 @@
         var provider = new firebase.auth.GoogleAuthProvider();
         return auth.signInWithPopup(provider).catch(function(error) {
             console.error("Google sign-in error:", error);
-            showError("Nao foi possivel entrar com Google agora.");
+            showError("Não foi possível entrar com o Google agora.");
         });
     }
 
@@ -320,7 +320,7 @@
         if (!auth) return Promise.resolve();
         return auth.signOut().catch(function(error) {
             console.error("Sign-out error:", error);
-            showError("Nao foi possivel sair da conta agora.");
+            showError("Não foi possível sair da conta agora.");
         });
     }
 
@@ -348,7 +348,7 @@
             });
         }).catch(function(error) {
             console.error("Like error:", error);
-            showError("Nao foi possivel atualizar sua curtida.");
+            showError("Não foi possível atualizar sua curtida.");
         });
     }
 
@@ -363,7 +363,7 @@
 
         var text = (ui.commentText.value || "").trim();
         if (text.length < 2) {
-            showError("Escreva um comentario com pelo menos 2 caracteres.");
+            showError("Escreva um comentário com pelo menos 2 caracteres.");
             return;
         }
 
@@ -384,10 +384,10 @@
             ui.commentText.value = "";
         }).catch(function(error) {
             console.error("Comment error:", error);
-            showError("Nao foi possivel publicar o comentario.");
+            showError("Não foi possível publicar o comentário.");
         }).finally(function() {
             ui.commentSubmitButton.disabled = false;
-            ui.commentSubmitButton.textContent = "Publicar comentario";
+            ui.commentSubmitButton.textContent = "Publicar comentário";
         });
     }
 
@@ -399,18 +399,18 @@
         });
 
         if (!commentDoc || !canDeleteComment(commentDoc.data())) {
-            showError("Voce nao pode remover este comentario.");
+            showError("Você não pode remover este comentário.");
             return;
         }
 
-        if (!window.confirm("Remover este comentario agora?")) {
+        if (!window.confirm("Remover este comentário agora?")) {
             return;
         }
 
         showError("");
         articleRef.collection("comments").doc(commentId).delete().catch(function(error) {
             console.error("Delete comment error:", error);
-            showError("Nao foi possivel remover o comentario.");
+            showError("Não foi possível remover o comentário.");
         });
     }
 
@@ -427,7 +427,7 @@
             renderLikes();
         }, function(error) {
             console.error("Likes snapshot error:", error);
-            showError("Nao foi possivel carregar as curtidas.");
+            showError("Não foi possível carregar as curtidas. Confira se as regras do Firestore permitem a leitura de blogArticles/{artigo}/likes.");
         });
 
         articleRef.collection("comments").orderBy("createdAt", "desc").onSnapshot(function(snapshot) {
@@ -435,9 +435,9 @@
             renderComments();
         }, function(error) {
             console.error("Comments snapshot error:", error);
-            showError("Nao foi possivel carregar os comentarios.");
+            showError("Não foi possível carregar os comentários. Confira se as regras do Firestore permitem a leitura de blogArticles/{artigo}/comments.");
             if (ui.commentsList) {
-                ui.commentsList.innerHTML = "<div class=\"comment-empty\">Os comentarios estao indisponiveis no momento.</div>";
+                ui.commentsList.innerHTML = "<div class=\"comment-empty\">Os comentários estão indisponíveis no momento.</div>";
             }
         });
     }
@@ -453,8 +453,8 @@
             ui.likeButton.disabled = true;
             ui.commentText.disabled = true;
             ui.commentSubmitButton.disabled = true;
-            ui.commentsList.innerHTML = "<div class=\"comment-empty\">Ative o Firebase nesta pagina para usar curtidas e comentarios.</div>";
-            showError("Firebase nao foi carregado nesta pagina.");
+            ui.commentsList.innerHTML = "<div class=\"comment-empty\">Ative o Firebase nesta página para usar curtidas e comentários.</div>";
+            showError("O Firebase não foi carregado nesta página.");
             return;
         }
 

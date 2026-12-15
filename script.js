@@ -1839,7 +1839,7 @@ function buildPadHTML(id) {
                            onchange="padHandleFile(${id}, this.files[0])">
                     <span class="pad-drop-icon">🎵</span>
                     <span class="pad-drop-copy">
-                        <span class="pad-drop-title">Usar arquivo proprio</span>
+                        <span class="pad-drop-title">Usar arquivo próprio</span>
                         <span class="pad-drop-subtitle">MP3 ou WAV para este pad</span>
                     </span>
                 </div>
@@ -1910,7 +1910,7 @@ function getCloudConfigDocument(uid = currentUser && currentUser.uid) {
 
 function getSyncStatusText() {
     if (isCloudAvailable()) return 'Músicas e setlists sincronizados na nuvem';
-    if (firebaseConfigured) return 'Entre com Google para sincronizar entre dispositivos';
+    if (firebaseConfigured) return 'Entre com o Google para sincronizar entre dispositivos';
     return 'Músicas e setlists locais neste navegador';
 }
 
@@ -2927,7 +2927,7 @@ function renderSetlistManager() {
     html += '<h3>🌐 Setlists Compartilhados</h3>';
     
     if (!hasClaudeStorage) {
-        html += '<p class="empty-message">⚠️ "Exportar/Importar JSON"</p>';
+        html += '<p class="empty-message">O compartilhamento público não está disponível nesta versão. Exporte e importe um arquivo JSON para compartilhar.</p>';
     } else if (sharedSetlists.length === 0) {
         html += '<p class="empty-message">Nenhum compartilhado</p>';
     } else {

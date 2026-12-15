@@ -86,7 +86,7 @@ Sem login, a biblioteca fica no `localStorage` deste navegador. Com login do Goo
 
 ### Regras do Firestore
 
-Para permitir a sincronização, publique no Firebase as regras de acesso por usuário presentes em [`firestore.rules.example`](firestore.rules.example). Elas permitem que cada conta leia e grave somente seus próprios documentos em `users/{uid}` (setlists, cifras e configuração). Sem essas permissões, a autenticação pode funcionar, mas a sincronização será recusada pelo Firestore.
+Para permitir sincronização e comunidade, publique no Firebase as regras de acesso presentes em [`firestore.rules.example`](firestore.rules.example). Elas restringem os documentos privados em `users/{uid}` à própria conta e permitem leitura pública das subcoleções `blogArticles/{articleId}/likes` e `comments`; a criação e exclusão continuam restritas às regras de autenticação e autoria. Sem publicar regras equivalentes no projeto Firebase de produção, login, sincronização, comentários e curtidas podem ser recusados pelo Firestore. Antes de publicar, revise as permissões e teste-as no Firebase Emulator Suite.
 
 ## 🚀 Tecnologias
 

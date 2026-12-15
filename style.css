@@ -1077,6 +1077,9 @@ body {
     font-style: italic;
     text-align: center;
     padding: 20px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
 }
 
 .setlist-item {
@@ -2623,6 +2626,8 @@ footer a:hover {
     }
 
     .nav-account-btn {
+        width: auto;
+        max-width: none;
         padding: 6px;
         border-radius: 12px;
     }
@@ -3528,6 +3533,7 @@ footer a:hover {
 }
 
 .pad-vol-row input[type=range] {
+    appearance: none;
     -webkit-appearance: none;
     height: 6px;
     border-radius: 999px;
@@ -4396,6 +4402,11 @@ footer a:hover {
 
 /* Responsivo: em telas pequenas o painel vai embaixo */
 @media (max-width: 900px) {
+    .container-split-wrapper.is-split #mainContainer {
+        flex: 1 1 100%;
+        width: 100%;
+        min-width: 0;
+    }
     .container.container-split {
         max-width: 100%;
         padding-right: 20px;
@@ -4412,6 +4423,13 @@ footer a:hover {
         margin: 0;
         z-index: 1000;
         box-shadow: -4px 0 24px rgba(0,0,0,0.4);
+    }
+    .cifra-panel-inner {
+        top: 0;
+        width: min(92vw, 420px);
+        min-width: 0;
+        height: 100vh;
+        height: 100dvh;
     }
 }
 /* ── FIM CIFRA ─────────────────────────────────────────────────── */
