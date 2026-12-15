@@ -46,11 +46,6 @@
         if (!footer) return;
 
         function resolveSiteLink(path) {
-            var nestedPage = /\/(blog|contato|termos)(?:\/|$)/i.test(window.location.pathname);
-            var localPreview = /^(localhost|127\.0\.0\.1|::1)$/i.test(window.location.hostname);
-            if (!localPreview) return path;
-            if (path === "/contato") return nestedPage ? "../contato/index.html" : "contato/index.html";
-            if (path === "/termos") return nestedPage ? "../termos/index.html" : "termos/index.html";
             return path;
         }
 
