@@ -3,13 +3,14 @@ http://metronome-list.netlify.app/* https://metronome-list.netlify.app/:splat 30
 /index.html / 301!
 /guia-completo.html /blog/guia-completo 301!
 /googleff0e20252108ee75.html /googleff0e20252108ee75.html 200
-/*.html /:splat 301!
 /contato/ /contato 301!
 /termos/ /termos 301!
+/contato/index.html /contato 301!
+/termos/index.html /termos 301!
 
 # Páginas institucionais limpas servidas pelos arquivos estáticos existentes.
-/contato /contato/index.html 200
-/termos /termos/index.html 200
+/contato /contato/index.html 200!
+/termos /termos/index.html 200!
 /sobre /sobre.html 200
 /como-usar /como-usar.html 200
 /faq /faq.html 200
@@ -17,3 +18,4 @@ http://metronome-list.netlify.app/* https://metronome-list.netlify.app/:splat 30
 /tuner /tuner.html 200
 /blog /blog.html 200
 /blog/:slug /blog/:slug.html 200
+/*.html /:splat 301!
