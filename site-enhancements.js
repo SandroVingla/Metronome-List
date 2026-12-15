@@ -47,8 +47,11 @@
 
         function resolveSiteLink(path) {
             var nestedPage = /\/(blog|contato|termos)(?:\/|$)/i.test(window.location.pathname);
-            if (!nestedPage || path.indexOf("/") !== 0) return path;
-            return ".." + path;
+            var localPreview = /^(localhost|127\.0\.0\.1|::1)$/i.test(window.location.hostname);
+            if (!localPreview) return path;
+            if (path === "/contato") return nestedPage ? "../contato/index.html" : "contato/index.html";
+            if (path === "/termos") return nestedPage ? "../termos/index.html" : "termos/index.html";
+            return path;
         }
 
         footer.innerHTML = "";
@@ -59,7 +62,7 @@
         var links = document.createElement("nav");
         links.className = "site-footer-links";
         links.setAttribute("aria-label", "Links institucionais");
-        [["Contato", "/contato/index.html"], ["Termos de Uso", "/termos/index.html"], ["Privacidade", "/privacy.html"], ["Sobre", "/sobre.html"]].forEach(function (item) {
+        [["Contato", "/contato"], ["Termos de Uso", "/termos"], ["Privacidade", "/privacy.html"], ["Sobre", "/sobre.html"]].forEach(function (item) {
             var link = document.createElement("a");
             link.href = resolveSiteLink(item[1]);
             link.textContent = item[0];
