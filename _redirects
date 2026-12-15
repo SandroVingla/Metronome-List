@@ -5,8 +5,6 @@ http://metronome-list.netlify.app/* https://metronome-list.netlify.app/:splat 30
 /googleff0e20252108ee75.html /googleff0e20252108ee75.html 200
 /contato/ /contato 301!
 /termos/ /termos 301!
-/contato/index.html /contato 301!
-/termos/index.html /termos 301!
 
 # Páginas institucionais limpas servidas pelos arquivos estáticos existentes.
 /contato /contato/index.html 200!
